@@ -1,0 +1,36 @@
+---
+description: API integration rules (axios, Google Vision, security, errors)
+globs: **/api*.js,**/utils/*.js,**/*Api*.js,src/App.js
+alwaysApply: false
+---
+
+# API Integration
+
+## HTTP & Data
+- Use **axios** for HTTP requests.
+- Send images as **base64** when the API requires it.
+- Parse responses safely; handle non-JSON and malformed data.
+
+## Security
+- **Local dev**: API keys can be hardcoded only for local use.
+- **Production-like**: Prefer **.env** (e.g. `REACT_APP_API_KEY`) and never commit secrets.
+
+## Google Vision API
+- Use **TEXT_DETECTION** by default.
+- Keep feature type easy to change (e.g. to `LABEL_DETECTION`) via constant or config.
+
+## Errors & UX
+- **try/catch** all async API calls.
+- Show errors in UI (e.g. state + message); avoid silent failures.
+- Consider **rate limits**: add simple delays or checks if the API has quotas; keep logic minimal.
+
+## Example
+```javascript
+// ✅ GOOD
+try {
+  const { data } = await axios.post(url, { image: base64Image });
+  setResult(data);
+} catch (err) {
+  setError(err.response?.data?.error?.message ?? 'Request failed');
+}
+```

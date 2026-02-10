@@ -1,0 +1,32 @@
+---
+description: OCR Reader / Image Extractor app – core standards, React patterns, and structure
+alwaysApply: true
+---
+
+# OCR Reader – Project Standards
+
+## Stack & Scope
+- **Frontend-only** React app (Create React App). No backend or databases.
+- Code must work in **static builds** (`npm run build`) and run via `index.html` in browsers.
+
+## React
+- Use **functional components** and hooks (`useState`, `useEffect`). No class components.
+- Hooks only at **top level**; no hooks inside conditionals or loops.
+- Use **prop types** for component props if needed (TypeScript later if added).
+- Use **React.memo** for expensive components when performance is an issue.
+- **Accessibility**: semantic HTML, `alt` on images, ARIA labels on interactive elements (e.g. buttons).
+
+## Structure & Quality
+- **Modular**: Small, reusable components under `src/components/`. Keep `App.js` as main entry.
+- **Helpers**: Put shared logic in `src/utils/` or `src/lib/`.
+- **Errors**: Use **try/catch** for async work (e.g. API calls); surface errors in UI state.
+- **Comments**: Add JSDoc for non-obvious or complex functions.
+- **Formatting**: Prettier with 2-space indent, single quotes. Follow CRA ESLint; no console warnings in production. Remove debug `console.log` before build.
+
+## Project Features
+- **Image upload**: Preview before upload; restrict to `image/*` types.
+- **Extraction**: Show extracted data as formatted JSON or plain text; make it **copyable** when possible.
+- **Loading**: Use loading states (e.g. Shadcn Skeleton or spinners) and progress cues for API calls.
+
+## Testing
+- Prefer React Testing Library for unit tests when adding coverage; not required for minimal core.

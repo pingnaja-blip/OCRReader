@@ -1,0 +1,29 @@
+---
+description: Shadcn UI and Tailwind CSS styling conventions
+alwaysApply: true
+---
+
+# Styling – Shadcn UI & Tailwind
+
+## Components
+- Use **Shadcn UI** from `src/components/ui/` for UI (Button, Input, Card, etc.).
+- Prefer Shadcn primitives over custom elements for consistency.
+
+## Tailwind
+- Apply **Tailwind** classes in JSX (e.g. `className="flex justify-center"`).
+- **No inline styles**; use Tailwind for layout, spacing, and colors.
+- **Responsive**: Mobile-first with `sm:`, `md:`, etc. for breakpoints.
+
+## Theme
+- Stick to the **default Shadcn theme** (e.g. neutral/slate) unless the project specifies otherwise.
+- Use theme tokens (e.g. `bg-background`, `text-foreground`) for consistency.
+
+## Example
+```jsx
+// ✅ GOOD – Shadcn + Tailwind
+<Button className="w-full sm:w-auto">Submit</Button>
+<Card className="p-4 md:p-6 rounded-lg">...</Card>
+
+// ❌ BAD – inline styles
+<div style={{ marginTop: 16 }}>...</div>
+```

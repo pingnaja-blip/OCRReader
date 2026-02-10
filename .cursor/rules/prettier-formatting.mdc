@@ -1,0 +1,42 @@
+---
+description: Prettier formatting – quotes, commas, indentation
+alwaysApply: true
+---
+
+# Prettier Formatting
+
+Apply these formatting rules in all code:
+
+## Config (reference)
+
+```json
+{
+  "singleQuote": true,
+  "trailingComma": "es5",
+  "tabWidth": 2
+}
+```
+
+## Rules
+
+- **singleQuote**: Use single quotes for strings (`'hello'`), not double (`"hello"`).
+- **trailingComma**: Use trailing commas where valid in ES5 (objects, arrays, etc.). Improves diffs and consistency.
+- **tabWidth**: Indent with **2 spaces**. No tabs.
+
+## Examples
+
+```javascript
+// ✅ GOOD – single quotes, 2-space indent
+const message = 'Hello';
+const obj = {
+  a: 1,
+  b: 2,
+};
+
+// ❌ BAD – double quotes, 4 spaces
+const message = "Hello";
+const obj = {
+    a: 1,
+    b: 2
+};
+```

@@ -1,0 +1,57 @@
+---
+description: ESLint standards – React hooks and no-console
+alwaysApply: true
+---
+
+# ESLint Standards
+
+Follow these lint rules in all code:
+
+## Config (reference)
+
+```json
+{
+  "extends": ["react-app"],
+  "rules": {
+    "react-hooks/rules-of-hooks": "error",
+    "react-hooks/exhaustive-deps": "warn",
+    "no-console": "warn"
+  }
+}
+```
+
+## React Hooks (error)
+
+- **rules-of-hooks**: Hooks only at the top level of a function component or custom hook. No hooks inside conditionals, loops, or nested functions.
+- **exhaustive-deps**: Dependency arrays for `useEffect`, `useCallback`, `useMemo` must list all values from the component scope that the effect/callback/memo uses.
+
+## No console (warn)
+
+- Avoid `console.log` and other `console.*` in committed code. Remove or replace with proper logging before build.
+- Use sparingly for local debugging only; strip before production.
+
+## Examples
+
+```javascript
+// ❌ BAD – hook in conditional
+if (condition) {
+  useEffect(() => {}, []);
+}
+
+// ✅ GOOD – hooks at top level
+useEffect(() => {
+  if (condition) { /* ... */ }
+}, [condition]);
+```
+
+```javascript
+// ❌ BAD – missing dependency
+useEffect(() => {
+  doSomething(id);
+}, []);
+
+// ✅ GOOD – exhaustive deps
+useEffect(() => {
+  doSomething(id);
+}, [id]);
+```
